@@ -11,6 +11,7 @@ import java.util.Optional;
  * Each WfwItemDataImpl instance stores:
  * <ul>
  *   <li>{@code wfwCommentRss} - URL of an RSS feed containing comments for the item (optional)</li>
+ *   <li>{@code commentRssUrl} - URL of an RSS feed containing comments for the item (optional)</li>
  *   <li>{@code wfwComment} - URL endpoint for submitting comments to the item (optional)</li>
  * </ul>
  *
@@ -18,6 +19,7 @@ import java.util.Optional;
  */
 public class WfwItemDataImpl implements WfwItemData, WfwItemDataProvider {
     private String wfwCommentRss;
+    private String commentRssUrl;
     private String wfwComment;
 
     /**
@@ -53,6 +55,28 @@ public class WfwItemDataImpl implements WfwItemData, WfwItemDataProvider {
     }
 
     /**
+     * Returns the URL of an RSS feed that contains user comments for the item.
+     * This corresponds to the {@code wfw:commentRss} element.
+     *
+     * @return an Optional containing the comment RSS feed URL, or an empty Optional if not set
+     */
+    @Override
+    public Optional<String> getCommentRssUrl() {
+        return Optional.ofNullable(commentRssUrl);
+    }
+
+    /**
+     * Sets the URL of an RSS feed that contains user comments for the item.
+     * This corresponds to the {@code wfw:commentRss} element.
+     *
+     * @param commentRssUrl the URL of the comment RSS feed
+     */
+    @Override
+    public void setCommentRssUrl(String commentRssUrl) {
+        this.commentRssUrl = commentRssUrl;
+    }
+
+    /**
      * Returns the URL endpoint that accepts HTTP POST requests to submit comments for the item.
      * This corresponds to the {@code wfw:comment} element.
      *
@@ -85,7 +109,7 @@ public class WfwItemDataImpl implements WfwItemData, WfwItemDataProvider {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         WfwItemDataImpl that = (WfwItemDataImpl) o;
-        return Objects.equals(getWfwCommentRss(), that.getWfwCommentRss()) && Objects.equals(getWfwComment(), that.getWfwComment());
+        return Objects.equals(getWfwCommentRss(), that.getWfwCommentRss()) && Objects.equals(getCommentRssUrl(), that.getCommentRssUrl()) && Objects.equals(getWfwComment(), that.getWfwComment());
     }
 
     /**
@@ -96,6 +120,6 @@ public class WfwItemDataImpl implements WfwItemData, WfwItemDataProvider {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(getWfwCommentRss(), getWfwComment());
+        return Objects.hash(getWfwCommentRss(), getCommentRssUrl(), getWfwComment());
     }
 }

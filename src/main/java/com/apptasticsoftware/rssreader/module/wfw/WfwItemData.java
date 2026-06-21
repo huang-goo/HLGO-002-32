@@ -42,6 +42,26 @@ public interface WfwItemData {
     }
 
     /**
+     * Returns the URL of an RSS feed that contains user comments for this item.
+     * This corresponds to the {@code wfw:commentRss} element in the item.
+     *
+     * @return an Optional containing the comment RSS feed URL, or an empty Optional if not present
+     */
+    default Optional<String> getCommentRssUrl() {
+        return ((WfwItemDataProvider) this).wfwItemData().getCommentRssUrl();
+    }
+
+    /**
+     * Sets the URL of an RSS feed that contains user comments for this item.
+     * This corresponds to the {@code wfw:commentRss} element in the item.
+     *
+     * @param commentRssUrl the URL of the comment RSS feed, must be a valid URL
+     */
+    default void setCommentRssUrl(String commentRssUrl) {
+        ((WfwItemDataProvider) this).wfwItemData().setCommentRssUrl(commentRssUrl);
+    }
+
+    /**
      * Returns the URL endpoint that accepts HTTP POST requests to submit comments for this item.
      * This corresponds to the {@code wfw:comment} element in the item.
      *

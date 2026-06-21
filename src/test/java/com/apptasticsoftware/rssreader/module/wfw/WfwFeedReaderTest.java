@@ -43,6 +43,7 @@ class WfwFeedReaderTest {
         assertThat(item.getPubDate()).hasValue("Mon, 27 May 2024 10:00:00 GMT");
         assertThat(item.getPubDateAsZonedDateTime()).hasValue(Default.getDateTimeParser().parse("Mon, 27 May 2024 10:00:00 GMT"));
         assertThat(item.getWfwCommentRss()).hasValue("https://ekzemplo.com/news/130/comments.xml");
+        assertThat(item.getCommentRssUrl()).hasValue("https://ekzemplo.com/news/130/comments.xml");
         assertThat(item.getWfwComment()).hasValue("https://ekzemplo.com/comment?post=130");
     }
 

@@ -43,7 +43,9 @@ public class WfwExtensions {
      */
     private static void itemTagExtensions(FeedExtensionRegistry<? extends WfwChannel, ? extends WfwItem> registry) {
         registry.addItemExtension("wfw:commentRss", WfwItem::setWfwCommentRss);
+        registry.addItemExtension("wfw:commentRss", WfwItem::setCommentRssUrl);
         registry.addItemExtension("wfw:commentRSS", WfwItem::setWfwCommentRss);
+        registry.addItemExtension("wfw:commentRSS", WfwItem::setCommentRssUrl);
         registry.addItemExtension("wfw:comment", WfwItem::setWfwComment);
     }
 }
